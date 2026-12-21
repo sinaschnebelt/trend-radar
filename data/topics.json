@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "id": "276da88c",
+    "thema": "Unnützes Wissen",
+    "land": "Deutschland",
+    "sprache": "Deutsch",
+    "plattformen": [
+      "tiktok",
+      "youtube"
+    ],
+    "startdatum": "2026-12-21",
+    "notiz": "Zielgruppe 20-30",
+    "aktiv": true,
+    "erstellt": "2026-12-21T12:08:17.197Z"
+  }
+]
