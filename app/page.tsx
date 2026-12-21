@@ -1,5 +1,8 @@
 import Link from "next/link";
-import { ladeBericht, ladeThemen, listeBerichte, SpeicherFehler } from "@/lib/store";
+import { ladeBericht, ladeThemen, listeBerichte } from "@/lib/daten";
+import { MULTI_USER } from "@/lib/modus";
+import { aktuellerNutzer } from "@/lib/nutzer";
+import { SpeicherFehler } from "@/lib/store";
 import { PLATTFORM_NAMEN } from "@/lib/types";
 import { themaAnlegen, themaLoeschen, themaUmschalten } from "./actions";
 import { logout } from "./login/actions";
@@ -19,10 +22,12 @@ function naechsterMontag(): string {
 }
 
 export default async function Startseite() {
+  const nutzer = MULTI_USER ? await aktuellerNutzer() : null;
+  const id = nutzer?.id;
   let daten;
   try {
-    const [{ themen }, berichte] = await Promise.all([ladeThemen(), listeBerichte()]);
-    const neuester = berichte[0] ? await ladeBericht(berichte[0]) : null;
+    const [themen, berichte] = await Promise.all([ladeThemen(id), listeBerichte(id)]);
+    const neuester = berichte[0] ? await ladeBericht(berichte[0], id) : null;
     daten = { themen, berichte, neuester };
   } catch (e) {
     if (!(e instanceof SpeicherFehler)) throw e;
@@ -47,13 +52,26 @@ export default async function Startseite() {
     <main>
       <header className="kopf">
         <h1>📡 Trend-Radar</h1>
-        <form action={logout}>
-          <button className="leise">Abmelden</button>
-        </form>
+        <div className="knoepfe">
+          {nutzer && (
+            <Link href="/profil" className="profil-link">
+              {nutzer.email}
+            </Link>
+          )}
+          <form action={logout}>
+            <button className="leise">Abmelden</button>
+          </form>
+        </div>
       </header>
       <p className="untertitel">
         Ein Claude-Agent sucht nach aktuellen TikTok- und YouTube-Shorts-Trends zu deinen Themen.
       </p>
+      {nutzer && !nutzer.api_key_vorschau && (
+        <div className="hinweis warnung">
+          🔑 Du hast noch keinen Claude-API-Key hinterlegt. Ohne Key gibt es keine Berichte.{" "}
+          <Link href="/profil">Jetzt im Profil eintragen</Link>
+        </div>
+      )}
       <div className="hinweis">
         📅 <strong>Jeden Montag gegen 7 Uhr</strong> gibt es hier einen neuen Trend-Bericht. Der nächste kommt am{" "}
         <strong>{naechsterMontag()}</strong>.

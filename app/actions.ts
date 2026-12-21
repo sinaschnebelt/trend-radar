@@ -2,15 +2,25 @@
 
 import { randomUUID } from "crypto";
 import { revalidatePath } from "next/cache";
-import { ladeThemen, speichereThemen } from "@/lib/store";
+import * as daten from "@/lib/daten";
+import { MULTI_USER } from "@/lib/modus";
+import { aktuellerNutzer } from "@/lib/nutzer";
 import type { Plattform, Thema } from "@/lib/types";
 
 const text = (fd: FormData, key: string) => String(fd.get(key) ?? "").trim();
 
+/** Im Mehrbenutzer-Modus die ID der angemeldeten Person, sonst undefined. */
+async function nutzerId(): Promise<string | undefined> {
+  return MULTI_USER ? (await aktuellerNutzer()).id : undefined;
+}
+
 export async function themaAnlegen(formData: FormData) {
   const name = text(formData, "thema");
   if (!name) return;
-  const plattformen = formData.getAll("plattformen").map(String) as Plattform[];
+  const plattformen = formData
+    .getAll("plattformen")
+    .map(String)
+    .filter((p): p is Plattform => p === "tiktok" || p === "youtube");
   const neu: Thema = {
     id: randomUUID().slice(0, 8),
     thema: name,
@@ -22,24 +32,16 @@ export async function themaAnlegen(formData: FormData) {
     aktiv: true,
     erstellt: new Date().toISOString(),
   };
-  const { themen, sha } = await ladeThemen();
-  await speichereThemen([...themen, neu], `Thema hinzugefügt: ${name}`, sha);
+  await daten.themaHinzufuegen(neu, await nutzerId());
   revalidatePath("/");
 }
 
 export async function themaUmschalten(id: string) {
-  const { themen, sha } = await ladeThemen();
-  const t = themen.find((x) => x.id === id);
-  if (!t) return;
-  t.aktiv = !t.aktiv;
-  await speichereThemen(themen, `Thema ${t.aktiv ? "aktiviert" : "pausiert"}: ${t.thema}`, sha);
+  await daten.themaUmschalten(id, await nutzerId());
   revalidatePath("/");
 }
 
 export async function themaLoeschen(id: string) {
-  const { themen, sha } = await ladeThemen();
-  const t = themen.find((x) => x.id === id);
-  if (!t) return;
-  await speichereThemen(themen.filter((x) => x.id !== id), `Thema gelöscht: ${t.thema}`, sha);
+  await daten.themaLoeschen(id, await nutzerId());
   revalidatePath("/");
 }

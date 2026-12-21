@@ -1,3 +1,4 @@
+import { MULTI_USER } from "@/lib/modus";
 import { LoginForm } from "./LoginForm";
 
 export default async function LoginPage({
@@ -8,7 +9,7 @@ export default async function LoginPage({
   const { weiter } = await searchParams;
   return (
     <main className="zentriert">
-      <LoginForm weiter={weiter ?? "/"} />
+      <LoginForm weiter={weiter ?? "/"} multi={MULTI_USER} />
     </main>
   );
 }

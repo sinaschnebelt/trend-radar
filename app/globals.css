@@ -93,3 +93,17 @@ button.gefahr { color: var(--gefahr); }
   padding: 12px 16px;
   margin: 14px 0 0;
 }
+.hinweis.warnung {
+  background: color-mix(in srgb, #e0a100 14%, var(--karte));
+  border-color: color-mix(in srgb, #e0a100 45%, var(--rand));
+}
+.profil-link { font-size: 14px; align-self: center; }
+select {
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid var(--rand);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+}
+.erfolg { color: #1f7a3a; margin: 0; }
