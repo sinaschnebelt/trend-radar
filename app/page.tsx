@@ -7,6 +7,17 @@ import { BerichtAnsicht, datumDE } from "./BerichtAnsicht";
 
 export const dynamic = "force-dynamic";
 
+/** Datum des nächsten Montags (deutsche Zeit); montags vor 7 Uhr ist es noch der heutige Tag. */
+function naechsterMontag(): string {
+  const jetzt = new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Berlin" }));
+  const tag = jetzt.getDay(); // 0 = Sonntag, 1 = Montag
+  let tage = (8 - tag) % 7;
+  if (tage === 0 && jetzt.getHours() >= 7) tage = 7;
+  const ziel = new Date(jetzt);
+  ziel.setDate(jetzt.getDate() + tage);
+  return ziel.toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" });
+}
+
 export default async function Startseite() {
   let daten;
   try {
@@ -41,8 +52,12 @@ export default async function Startseite() {
         </form>
       </header>
       <p className="untertitel">
-        Jeden Montag sucht ein Claude-Agent nach aktuellen TikTok- und YouTube-Shorts-Trends zu deinen Themen.
+        Ein Claude-Agent sucht nach aktuellen TikTok- und YouTube-Shorts-Trends zu deinen Themen.
       </p>
+      <div className="hinweis">
+        📅 <strong>Jeden Montag gegen 7 Uhr</strong> gibt es hier einen neuen Trend-Bericht. Der nächste kommt am{" "}
+        <strong>{naechsterMontag()}</strong>.
+      </div>
 
       <div className="spalten">
         <section className="karte">
@@ -79,6 +94,7 @@ export default async function Startseite() {
               <textarea name="notiz" rows={2} placeholder="z. B. Zielgruppe 20–30, eher humorvoll" />
             </label>
             <button>Thema speichern</button>
+            <p className="klein">Neue Themen sind ab dem nächsten Montags-Bericht dabei.</p>
           </form>
         </section>
 
@@ -114,7 +130,7 @@ export default async function Startseite() {
       {neuester ? (
         <BerichtAnsicht bericht={neuester} />
       ) : (
-        <p className="karte klein">Noch kein Bericht. Der erste kommt nach dem nächsten Wochenlauf.</p>
+        <p className="karte klein">Noch kein Bericht. Der erste kommt am {naechsterMontag()}.</p>
       )}
 
       {berichte.length > 1 && (
