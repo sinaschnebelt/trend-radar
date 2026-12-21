@@ -8,8 +8,11 @@ import type { Bericht, Thema } from "./types";
  * - Auf Vercel (GITHUB_TOKEN gesetzt) wird über die GitHub-API gelesen und geschrieben.
  * - Lokal ohne Token werden die Dateien im Ordner data/ benutzt.
  */
-const TOKEN = process.env.GITHUB_TOKEN;
-const REPO = process.env.GITHUB_REPO ?? "sinaschnebelt/trend-radar";
+/** Entfernt Leerzeichen, Zeilenumbrüche und Anführungszeichen, die beim Einfügen oft mitkommen. */
+const sauber = (wert?: string) => wert?.trim().replace(/^["']|["']$/g, "").trim() || undefined;
+
+const TOKEN = sauber(process.env.GITHUB_TOKEN);
+const REPO = sauber(process.env.GITHUB_REPO)?.replace(/^https:\/\/github\.com\//, "").replace(/\.git$/, "") ?? "sinaschnebelt/trend-radar";
 const BRANCH = process.env.GITHUB_BRANCH ?? "main";
 const LOKAL = !TOKEN;
 
@@ -20,7 +23,9 @@ const BERICHTE_ORDNER = "data/reports";
 const lokal = (pfad: string) => path.join(process.cwd(), "data", pfad.replace(/^data\//, ""));
 
 const HINWEISE: Record<number, string> = {
-  401: "Der GITHUB_TOKEN ist ungültig oder abgelaufen.",
+  401: `Der GITHUB_TOKEN ist ungültig oder abgelaufen. (Eingetragener Token: ${TOKEN?.length ?? 0} Zeichen, beginnt ${
+    TOKEN?.startsWith("github_pat_") ? "korrekt" : "NICHT"
+  } mit „github_pat_“.)`,
   403: "Der GITHUB_TOKEN hat nicht genug Rechte (braucht Contents: Read and write für trend-radar).",
   404: "Repo nicht gefunden: Stimmt GITHUB_REPO, und hat der Token Zugriff auf dieses Repo?",
 };
