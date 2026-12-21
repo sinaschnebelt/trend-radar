@@ -19,6 +19,18 @@ const BERICHTE_ORDNER = "data/reports";
 /** Lokaler Pfad, fest auf den Ordner data/ begrenzt */
 const lokal = (pfad: string) => path.join(process.cwd(), "data", pfad.replace(/^data\//, ""));
 
+const HINWEISE: Record<number, string> = {
+  401: "Der GITHUB_TOKEN ist ungültig oder abgelaufen.",
+  403: "Der GITHUB_TOKEN hat nicht genug Rechte (braucht Contents: Read and write für trend-radar).",
+  404: "Repo nicht gefunden: Stimmt GITHUB_REPO, und hat der Token Zugriff auf dieses Repo?",
+};
+
+export class SpeicherFehler extends Error {}
+
+function fehler(status: number, was: string): SpeicherFehler {
+  return new SpeicherFehler(`GitHub antwortet mit ${status} beim ${was} (Repo: ${REPO}). ${HINWEISE[status] ?? ""}`.trim());
+}
+
 async function gh(pfad: string, init: RequestInit = {}) {
   const res = await fetch(`https://api.github.com/repos/${REPO}/${pfad}`, {
     ...init,
@@ -42,8 +54,11 @@ async function leseDatei(pfad: string): Promise<{ inhalt: string; sha?: string }
     }
   }
   const res = await gh(`contents/${pfad}?ref=${BRANCH}`);
-  if (res.status === 404) return null;
-  if (!res.ok) throw new Error(`GitHub-Lesefehler ${res.status} für ${pfad}`);
+  if (res.status === 404) {
+    await pruefeRepo();
+    return null;
+  }
+  if (!res.ok) throw fehler(res.status, `Lesen von ${pfad}`);
   const json = await res.json();
   return { inhalt: Buffer.from(json.content, "base64").toString("utf8"), sha: json.sha };
 }
@@ -62,7 +77,7 @@ async function schreibeDatei(pfad: string, inhalt: string, nachricht: string, sh
       sha,
     }),
   });
-  if (!res.ok) throw new Error(`GitHub-Schreibfehler ${res.status}: ${await res.text()}`);
+  if (!res.ok) throw fehler(res.status, `Speichern von ${pfad}`);
 }
 
 export async function ladeThemen(): Promise<{ themen: Thema[]; sha?: string }> {
@@ -86,8 +101,11 @@ export async function listeBerichte(): Promise<string[]> {
     }
   } else {
     const res = await gh(`contents/${BERICHTE_ORDNER}?ref=${BRANCH}`);
-    if (res.status === 404) return [];
-    if (!res.ok) throw new Error(`GitHub-Lesefehler ${res.status} für Berichte`);
+    if (res.status === 404) {
+      await pruefeRepo();
+      return [];
+    }
+    if (!res.ok) throw fehler(res.status, "Lesen der Berichte");
     namen = ((await res.json()) as { name: string }[]).map((e) => e.name);
   }
   return namen
@@ -101,4 +119,10 @@ export async function ladeBericht(datum: string): Promise<Bericht | null> {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(datum)) return null;
   const datei = await leseDatei(`${BERICHTE_ORDNER}/${datum}.json`);
   return datei ? (JSON.parse(datei.inhalt) as Bericht) : null;
+}
+
+/** Eine fehlende Datei ist ok, ein unerreichbares Repo nicht: das unterscheiden wir hier. */
+async function pruefeRepo() {
+  const res = await gh("");
+  if (!res.ok) throw fehler(res.status, "Zugriff aufs Repo");
 }

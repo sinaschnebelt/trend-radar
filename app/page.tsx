@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ladeBericht, ladeThemen, listeBerichte } from "@/lib/store";
+import { ladeBericht, ladeThemen, listeBerichte, SpeicherFehler } from "@/lib/store";
 import { PLATTFORM_NAMEN } from "@/lib/types";
 import { themaAnlegen, themaLoeschen, themaUmschalten } from "./actions";
 import { logout } from "./login/actions";
@@ -8,8 +8,28 @@ import { BerichtAnsicht, datumDE } from "./BerichtAnsicht";
 export const dynamic = "force-dynamic";
 
 export default async function Startseite() {
-  const [{ themen }, berichte] = await Promise.all([ladeThemen(), listeBerichte()]);
-  const neuester = berichte[0] ? await ladeBericht(berichte[0]) : null;
+  let daten;
+  try {
+    const [{ themen }, berichte] = await Promise.all([ladeThemen(), listeBerichte()]);
+    const neuester = berichte[0] ? await ladeBericht(berichte[0]) : null;
+    daten = { themen, berichte, neuester };
+  } catch (e) {
+    if (!(e instanceof SpeicherFehler)) throw e;
+    return (
+      <main>
+        <h1>📡 Trend-Radar</h1>
+        <div className="karte">
+          <h2>Verbindung zu GitHub klappt nicht</h2>
+          <p className="fehler">{e.message}</p>
+          <p className="klein">
+            Prüfe in Vercel unter Settings → Environment Variables die Werte GITHUB_TOKEN und GITHUB_REPO und
+            deploye danach neu.
+          </p>
+        </div>
+      </main>
+    );
+  }
+  const { themen, berichte, neuester } = daten;
   const heute = new Date().toISOString().slice(0, 10);
 
   return (
