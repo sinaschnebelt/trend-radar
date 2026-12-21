@@ -1,0 +1,100 @@
+{
+  "datum": "2026-12-21",
+  "zusammenfassung": "Die Woche vor Weihnachten ist geprägt von Jahresrückblicken, Weihnachts-Sounds (Jingle Bell Rock, Mariah Carey) und Lip-Sync-Memes wie „He Wanna Pay Full Price“. Auf YouTube Shorts ziehen GTA 6 (seit 19.11. draußen) und kurze Erklär-Formate. Speziell deutsche Trenddaten waren in der Websuche dünn; die meisten Quellen beziehen sich auf die USA, die Formate funktionieren aber auch hier.",
+  "themen": [
+    {
+      "themaId": "276da88c",
+      "thema": "Unnützes Wissen",
+      "trends": {
+        "tiktok": [
+          {
+            "name": "„A Random Day In…“ Jahresrückblick",
+            "beschreibung": "Pro Monat ein kurzer Alltags-Clip mit Monatsnamen als Texteinblendung, oft mit CapCut-Vorlage gebaut. Läuft zum Jahresende überall.",
+            "hashtags": ["#2026recap", "#arandomdayin"],
+            "beispielLinks": [],
+            "quellen": ["https://newengen.com/insights/tiktok-trends/", "https://www.epidemicsound.com/blog/latest-tiktok-trends/"],
+            "videoIdee": "„Ein unnützer Fakt für jeden Monat 2026“: 12 Schnitte, pro Monat ein skurriler Fakt, der zu dem Monat passt (z. B. Januar: Warum der Januar nach Janus heißt)."
+          },
+          {
+            "name": "„Paid Me No Mind“ Overthinking",
+            "beschreibung": "Derselbe Satz wird mehrfach mit jeweils anderer Betonung gelipsynct, um Grübeln darzustellen.",
+            "hashtags": [],
+            "beispielLinks": [],
+            "quellen": ["https://newengen.com/insights/tiktok-trends/"],
+            "videoIdee": "Den Sound nutzen, um zu zeigen, wie du nachts über einen absurden Fakt nachdenkst („Moment… Wombats kacken Würfel?!“) – jede Wiederholung eine neue Reaktion."
+          },
+          {
+            "name": "„Tries to Act Nonchalant“ Throwback",
+            "beschreibung": "Ein cooler Clip von heute schneidet auf alte, peinlich übertriebene Aufnahmen. Sound: „Famous (I'm the One)“ von Mozzy und Iamsu!.",
+            "hashtags": [],
+            "sound": "Mozzy & Iamsu! – Famous (I'm the One)",
+            "beispielLinks": [],
+            "quellen": ["https://newengen.com/insights/tiktok-trends/"],
+            "videoIdee": "„Ich, wenn ich beim Essen lässig einen Fakt droppe“ → Schnitt auf dich, wie du übertrieben begeistert Wikipedia-Artikel um 3 Uhr nachts liest."
+          },
+          {
+            "name": "„But I'm also…“",
+            "beschreibung": "Jemand stellt sich mit einem normalen Job vor, dann erscheinen überraschende Zusatzrollen oder Talente als Einblendung.",
+            "hashtags": [],
+            "beispielLinks": [],
+            "quellen": ["https://www.epidemicsound.com/blog/latest-tiktok-trends/"],
+            "videoIdee": "„Ich bin [dein Job]. But I'm also: wandelndes Lexikon für Fakten, die niemand braucht“ – als Vorstellungsvideo für deinen Kanal."
+          },
+          {
+            "name": "Copy the Monkey Challenge",
+            "beschreibung": "Ein Kuscheltier-Affe (oder Elf on the Shelf) wird geworfen, alle frieren in der Pose ein, in der er landet. Sound: eine Version von „Mambo No. 5“.",
+            "hashtags": [],
+            "sound": "Mambo No. 5 (Version)",
+            "beispielLinks": [],
+            "quellen": ["https://newengen.com/insights/tiktok-trends/"],
+            "videoIdee": "Die Challenge machen und danach einen Fakt einblenden: „Übrigens: Affen können …“ – Trend als Aufhänger, Fakt als Mehrwert."
+          }
+        ],
+        "youtube": [
+          {
+            "name": "Kurze Erklär-Shorts: eine Frage, eine Antwort",
+            "beschreibung": "Ein Short mit genau einer Frage, einer Antwort und einer Erkenntnis, ca. 20–60 Sekunden. Wird laut mehreren Quellen auch über die Suche gefunden.",
+            "hashtags": ["#shorts", "#wusstestdu"],
+            "beispielLinks": [],
+            "quellen": ["https://blog.mean.ceo/youtube-shorts-trends-december-2026/", "https://www.anijam.ai/blog/youtube-shorts-trends/"],
+            "videoIdee": "Fragen als Titel, die Leute wirklich googeln würden: „Warum ist Weihnachten am 25.?“ – Antwort in 30 Sekunden, ein Aha am Ende."
+          },
+          {
+            "name": "Mythen-Check-Shorts",
+            "beschreibung": "Ein verbreiteter Irrglaube wird in einem Short widerlegt.",
+            "hashtags": ["#mythos", "#faktencheck"],
+            "beispielLinks": [],
+            "quellen": ["https://blog.mean.ceo/youtube-shorts-trends-december-2026/"],
+            "videoIdee": "Serie „Stimmt gar nicht“: Weihnachtsmythen wie „Coca-Cola hat den Weihnachtsmann erfunden“ auflösen."
+          },
+          {
+            "name": "„GTA 6 In Real Life“",
+            "beschreibung": "Bewegungen und Aktionen aus GTA werden im Alltag nachgestellt, oft im Kontrast zu langweiligen Aufgaben. GTA VI ist am 19.11.2026 erschienen und gehört zu den Top-Themen auf YouTube.",
+            "hashtags": ["#gta6"],
+            "beispielLinks": ["https://www.youtube.com/watch?v=8t-L23GjN-w"],
+            "quellen": ["https://www.anijam.ai/blog/youtube-shorts-trends/", "https://blog.youtube/culture-and-trends/youtube-2026-top-creators-songs-podcasts-trends/"],
+            "videoIdee": "„Unnütze Fakten über GTA 6“ oder „Was in GTA passiert vs. was in echt passieren würde“ mit einem echten Fakt pro Szene."
+          },
+          {
+            "name": "„He Wanna Pay Full Price“",
+            "beschreibung": "Lip-Sync zu einem viralen SNL-Audio, das jemanden feiert, der den vollen Preis zahlt statt Rabatte zu suchen. Läuft auf TikTok und Shorts.",
+            "hashtags": [],
+            "sound": "SNL-Audio aus der Druski-Folge",
+            "beispielLinks": ["https://www.youtube.com/watch?v=K0o0THNJSfE"],
+            "quellen": ["https://www.anijam.ai/blog/youtube-shorts-trends/", "https://newengen.com/insights/tiktok-trends/"],
+            "videoIdee": "Sound plus Fakt: „Wusstest du, dass Preise auf ,99 enden, weil …“ – unnützes Wissen über Preise und Kaufpsychologie."
+          },
+          {
+            "name": "Shorts-Hit „Gut Genug“",
+            "beschreibung": "„Gut Genug“ von KITSCHKRIEG, Blumengarten und Shirin David gehört laut YouTube zu den meistgenutzten Songs in Shorts 2026, einer der wenigen deutschsprachigen Titel in der Liste.",
+            "hashtags": [],
+            "sound": "KITSCHKRIEG, Blumengarten, Shirin David – Gut Genug",
+            "beispielLinks": [],
+            "quellen": ["https://blog.youtube/culture-and-trends/youtube-2026-top-creators-songs-podcasts-trends/"],
+            "videoIdee": "Als Hintergrund für „Fakten, die gut genug sind, um sie an Weihnachten am Tisch zu erzählen“."
+          }
+        ]
+      }
+    }
+  ]
+}
