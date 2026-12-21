@@ -13,7 +13,10 @@ export async function proxy(request: NextRequest) {
   } else {
     const passwort = process.env.SITE_PASSWORD;
     if (!passwort) {
-      return new NextResponse("SITE_PASSWORD ist nicht gesetzt.", { status: 500 });
+      return new NextResponse(
+        "Einzelmodus aktiv (MULTI_USER ist hier nicht auf true gesetzt), aber SITE_PASSWORD fehlt. Prüfe die Environment Variables dieses Vercel-Projekts.",
+        { status: 500, headers: { "content-type": "text/plain; charset=utf-8" } },
+      );
     }
     const cookie = request.cookies.get(AUTH_COOKIE)?.value;
     if (cookie && cookie === (await tokenFuer(passwort))) return NextResponse.next();
