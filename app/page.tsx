@@ -1,0 +1,114 @@
+import Link from "next/link";
+import { ladeBericht, ladeThemen, listeBerichte } from "@/lib/store";
+import { PLATTFORM_NAMEN } from "@/lib/types";
+import { themaAnlegen, themaLoeschen, themaUmschalten } from "./actions";
+import { logout } from "./login/actions";
+import { BerichtAnsicht, datumDE } from "./BerichtAnsicht";
+
+export const dynamic = "force-dynamic";
+
+export default async function Startseite() {
+  const [{ themen }, berichte] = await Promise.all([ladeThemen(), listeBerichte()]);
+  const neuester = berichte[0] ? await ladeBericht(berichte[0]) : null;
+  const heute = new Date().toISOString().slice(0, 10);
+
+  return (
+    <main>
+      <header className="kopf">
+        <h1>📡 Trend-Radar</h1>
+        <form action={logout}>
+          <button className="leise">Abmelden</button>
+        </form>
+      </header>
+      <p className="untertitel">
+        Jeden Montag sucht ein Claude-Agent nach aktuellen TikTok- und YouTube-Shorts-Trends zu deinen Themen.
+      </p>
+
+      <div className="spalten">
+        <section className="karte">
+          <h2>Neues Thema</h2>
+          <form action={themaAnlegen} className="formular">
+            <label>
+              Themengebiet *
+              <input name="thema" required placeholder="z. B. Kochen, Fitness, KI-Tools" />
+            </label>
+            <div className="zeile">
+              <label>
+                Land
+                <input name="land" defaultValue="Deutschland" />
+              </label>
+              <label>
+                Sprache
+                <input name="sprache" defaultValue="Deutsch" />
+              </label>
+            </div>
+            <fieldset>
+              <legend>Plattformen</legend>
+              {Object.entries(PLATTFORM_NAMEN).map(([k, v]) => (
+                <label key={k} className="check">
+                  <input type="checkbox" name="plattformen" value={k} defaultChecked /> {v}
+                </label>
+              ))}
+            </fieldset>
+            <label>
+              Prüfen ab
+              <input type="date" name="startdatum" defaultValue={heute} />
+            </label>
+            <label>
+              Notiz für den Agenten
+              <textarea name="notiz" rows={2} placeholder="z. B. Zielgruppe 20–30, eher humorvoll" />
+            </label>
+            <button>Thema speichern</button>
+          </form>
+        </section>
+
+        <section className="karte">
+          <h2>Deine Themen ({themen.length})</h2>
+          {themen.length === 0 && <p className="klein">Noch keine Themen. Leg links eins an.</p>}
+          <ul className="themen">
+            {themen.map((t) => (
+              <li key={t.id} className={t.aktiv ? "" : "pausiert"}>
+                <div>
+                  <strong>{t.thema}</strong>
+                  <span className="klein">
+                    {" "}
+                    · {t.land}, {t.sprache} · {t.plattformen.map((p) => PLATTFORM_NAMEN[p]).join(", ")} · ab{" "}
+                    {datumDE(t.startdatum)}
+                  </span>
+                  {t.notiz && <p className="klein">{t.notiz}</p>}
+                </div>
+                <div className="knoepfe">
+                  <form action={themaUmschalten.bind(null, t.id)}>
+                    <button className="leise">{t.aktiv ? "Pausieren" : "Aktivieren"}</button>
+                  </form>
+                  <form action={themaLoeschen.bind(null, t.id)}>
+                    <button className="leise gefahr">Löschen</button>
+                  </form>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+
+      {neuester ? (
+        <BerichtAnsicht bericht={neuester} />
+      ) : (
+        <p className="karte klein">Noch kein Bericht. Der erste kommt nach dem nächsten Wochenlauf.</p>
+      )}
+
+      {berichte.length > 1 && (
+        <section className="archiv">
+          <h2>Ältere Berichte</h2>
+          <ul>
+            {berichte.slice(1).map((d) => (
+              <li key={d}>
+                <Link href={`/berichte/${d}`}>{datumDE(d)}</Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </main>
+  );
+}
